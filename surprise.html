@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Memories 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+  color: white;
+}
+
+/* 🎀 Title */
+h1 {
+  margin-top: 30px;
+  animation: fadeDown 1s ease;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 🌟 Gallery Layout */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* 💎 Image Style */
+.gallery img {
+  width: 220px;
+  margin: 12px;
+  border-radius: 20px;
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateY(50px) scale(0.8);
+  animation: fadeUp 1s forwards;
+
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* 🎬 Entry Animation */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ⏱ Delay for each image */
+.gallery img:nth-child(1) { animation-delay: 0.2s; }
+.gallery img:nth-child(2) { animation-delay: 0.4s; }
+.gallery img:nth-child(3) { animation-delay: 0.6s; }
+.gallery img:nth-child(4) { animation-delay: 0.8s; }
+.gallery img:nth-child(5) { animation-delay: 1s; }
+
+/* ✨ Hover Effect */
+.gallery img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* 💡 Lightbox */
+.lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox img {
+  width: 80%;
+  max-width: 500px;
+  border-radius: 20px;
+  animation: zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.5); }
+  to { transform: scale(1); }
+}
+
+/* ❤️ Heart Burst */
+.heart {
+  position: fixed;
+  color: red;
+  font-size: 20px;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translateY(-100px) scale(2);
+    opacity: 0;
+  }
+}
+
+/* 🔘 Button */
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 20px;
+  background: white;
+  color: #a18cd1;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎀 Special Memories 💖</h1>
+
+<div class="gallery">
+  <img src="photo1.jpeg" onclick="openImage(this)">
+  <img src="photo2.jpeg" onclick="openImage(this)">
+  <img src="photo3.jpeg" onclick="openImage(this)">
+  <img src="photo4.jpeg" onclick="openImage(this)">
+  <img src="photo5.jpeg" onclick="openImage(this)">
+</div>
+
+<button onclick="goBack()">⬅ Back</button>
+
+<!-- 💡 Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeImage()">
+  <img id="lightboxImg">
+</div>
+
+<script>
+function goBack() {
+  window.location.href = "index.html";
+}
+
+/* 📸 Open Image */
+function openImage(img) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightboxImg").src = img.src;
+  heartBurst();
+}
+
+/* ❌ Close Image */
+function closeImage() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+/* ❤️ Heart Burst Effect */
+function heartBurst() {
+  for (let i = 0; i < 8; i++) {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = Math.random() * 100 + "vh";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 1000);
+  }
+}
+
+/* 🎬 Smooth Slideshow (NO BUG) */
+let images = document.querySelectorAll(".gallery img");
+let index = 0;
+
+setInterval(() => {
+  images.forEach(img => img.style.transform = "");
+
+  images[index].style.transform = "scale(1.15)";
+
+  index = (index + 1) % images.length;
+}, 2500);
+</script>
+
+</body>
+</html>
